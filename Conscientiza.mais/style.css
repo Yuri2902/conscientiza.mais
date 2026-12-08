@@ -1,0 +1,73 @@
+:root {
+    --azul: #1d6fa5;
+    --verde: #2f7a4f;
+    --verde-escuro: #123d2b;
+    --claro: #eaf4f1;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    line-height: 1.7;
+    color: #123d2b;
+    background: var(--claro);
+}
+
+/* topo */
+.topo {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding: 1rem 2rem;
+    background: var(--verde-escuro);
+}
+
+.topo a { color: #fff; text-decoration: none; }
+.marca { font-weight: bold; font-size: 1.2rem; }
+.topo nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+.topo nav a:hover { color: #9fd18b; }
+
+/* início */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 6rem 2rem 2rem;
+    color: #fff;
+    background: linear-gradient(160deg, var(--azul), var(--verde));
+}
+
+.hero-texto { max-width: 38rem; margin: 0 auto; text-align: center; }
+.apoio { font-weight: bold; letter-spacing: 1px; }
+.hero h1 { font-size: 3rem; margin: .5rem 0 1rem; }
+.lead { font-size: 1.2rem; }
+
+.acoes { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+
+.botao {
+    padding: .8rem 1.4rem;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--verde-escuro);
+    text-decoration: none;
+    font-weight: bold;
+    border: 2px solid #fff;
+}
+
+.botao.vazado { background: transparent; color: #fff; }
+.botao:hover { opacity: .85; }
+
+/* seção sobre */
+.secao { padding: 4rem 1.5rem; }
+.miolo { max-width: 44rem; margin: 0 auto; }
+.secao h2 { color: var(--verde); font-size: 2rem; }
+
+/* aparecer ao rolar */
+.js .revelar { opacity: 0; transform: translateY(15px); transition: .6s; }
+.js .revelar.visivel { opacity: 1; transform: none; }
