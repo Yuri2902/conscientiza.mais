@@ -1,73 +1,172 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Literata:wght@400;500&display=swap");
+
 :root {
-    --azul: #1d6fa5;
-    --verde: #2f7a4f;
-    --verde-escuro: #123d2b;
-    --claro: #eaf4f1;
+    --abismo: #06141f;
+    --oceano: #0b2f47;
+    --mar: #1d78b5;
+    --floresta: #123d2b;
+    --folha: #7fb069;
+    --gelo: #eaf4f1;
+    --sol: #f4b942;
+    --titulo: "Bricolage Grotesque", system-ui, sans-serif;
+    --texto: "Literata", Georgia, serif;
 }
 
 * { box-sizing: border-box; }
 
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+
 body {
     margin: 0;
-    font-family: Georgia, serif;
-    line-height: 1.7;
-    color: #123d2b;
-    background: var(--claro);
+    font: 1.05rem/1.7 var(--texto);
+    color: #f6faf8;
+    background: var(--abismo);
 }
 
-/* topo */
+h1, h2 { font-family: var(--titulo); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 1.2rem; }
+p { margin: 0 0 1.1rem; }
+a { color: inherit; }
+
+/*  Topo  */
 .topo {
     position: fixed;
-    top: 0; left: 0; right: 0;
+    inset: 0 0 auto;
+    z-index: 10;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
     flex-wrap: wrap;
-    gap: .5rem;
-    padding: 1rem 2rem;
-    background: var(--verde-escuro);
-}
-
-.topo a { color: #fff; text-decoration: none; }
-.marca { font-weight: bold; font-size: 1.2rem; }
-.topo nav { display: flex; flex-wrap: wrap; gap: 1rem; }
-.topo nav a:hover { color: #9fd18b; }
-
-/* início */
-.hero {
-    min-height: 100vh;
-    display: flex;
     align-items: center;
-    padding: 6rem 2rem 2rem;
-    color: #fff;
-    background: linear-gradient(160deg, var(--azul), var(--verde));
+    justify-content: space-between;
+    gap: .5rem 1.5rem;
+    padding: .8rem clamp(1rem, 4vw, 3rem);
+    background: rgba(6, 20, 31, .88);
+    backdrop-filter: blur(12px);
 }
 
-.hero-texto { max-width: 38rem; margin: 0 auto; text-align: center; }
-.apoio { font-weight: bold; letter-spacing: 1px; }
-.hero h1 { font-size: 3rem; margin: .5rem 0 1rem; }
-.lead { font-size: 1.2rem; }
+.marca { font: 800 1.35rem var(--titulo); text-decoration: none; }
 
-.acoes { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+.topo nav { display: flex; flex-wrap: wrap; gap: .2rem; }
 
-.botao {
-    padding: .8rem 1.4rem;
-    border-radius: 999px;
-    background: #fff;
-    color: var(--verde-escuro);
+.topo nav a {
+    font: 500 .88rem var(--titulo);
     text-decoration: none;
-    font-weight: bold;
-    border: 2px solid #fff;
+    padding: .35rem .75rem;
+    border-radius: 999px;
 }
 
-.botao.vazado { background: transparent; color: #fff; }
-.botao:hover { opacity: .85; }
+.topo nav a:hover { background: var(--folha); color: var(--abismo); }
 
-/* seção sobre */
-.secao { padding: 4rem 1.5rem; }
-.miolo { max-width: 44rem; margin: 0 auto; }
-.secao h2 { color: var(--verde); font-size: 2rem; }
+/*  Seções  */
+.secao { padding: clamp(4rem, 10vw, 7rem) clamp(1.25rem, 5vw, 3rem); }
 
-/* aparecer ao rolar */
-.js .revelar { opacity: 0; transform: translateY(15px); transition: .6s; }
+.home, .historia, .climatico, .futuro, .cuidado, .forms { max-width: 46rem; margin-inline: auto; }
+
+.secao h2 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 800; }
+
+/* traço dourado sob cada título */
+.secao h2::after {
+    content: "";
+    display: block;
+    width: 3.5rem;
+    height: 5px;
+    margin-top: .8rem;
+    border-radius: 5px;
+    background: var(--sol);
+}
+
+.dois, .cinco, .sete { color: #0d2230; }
+.dois, .sete { background: var(--gelo); }
+.cinco { background: #eef4e4; }
+.dois h2, .cinco h2, .sete h2 { color: var(--floresta); }
+
+.treis { background: linear-gradient(var(--oceano), #08202f); }
+.quatro { background: linear-gradient(#08202f, var(--floresta)); }
+.seis { background: #08202f; }
+
+
+                                                        /*  Início com globo  */
+/*
+.um {
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    padding: 8rem clamp(1.25rem, 6vw, 5rem) 6rem;
+    background:
+        radial-gradient(ellipse 70% 60% at 78% 45%, rgba(29, 120, 181, .35), transparent 70%),
+        linear-gradient(#030b13, var(--abismo) 55%, var(--oceano));
+}
+
+.um .home { margin: 0; max-width: 36rem; }
+.um h1 { font-size: clamp(2.8rem, 7vw, 5.2rem); font-weight: 800; }
+.lead { font-size: clamp(1.1rem, 2vw, 1.3rem); color: rgba(246, 250, 248, .85); }
+
+.acoes { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+
+.botao, .forms a {
+    display: inline-block;
+    font: 700 1rem var(--titulo);
+    text-decoration: none;
+    padding: .85rem 1.5rem;
+    border-radius: 999px;
+    background: var(--sol);
+    color: var(--abismo);
+    border: 2px solid var(--sol);
+    transition: transform .2s;
+}
+
+.botao:hover, .forms a:hover { transform: translateY(-2px); }
+.botao.vazado { background: none; color: #fff; border-color: rgba(255, 255, 255, .5); }
+
+                                                        /* globo desenhado só com CSS */
+/*
+.um::after {
+    --g: clamp(220px, 36vw, 440px);
+    content: "";
+    justify-self: center;
+    width: var(--g);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 30% 26%, rgba(255, 255, 255, .35), transparent 38%),
+        radial-gradient(circle at 72% 62%, transparent 38%, rgba(2, 8, 20, .7) 78%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cg fill='%237fb069'%3E%3Cpath d='M40 40C70 20 110 30 120 60 125 90 100 100 105 130 100 160 80 170 70 150 60 120 40 100 30 70Z'/%3E%3Cpath d='M170 50C200 30 250 40 260 70 270 100 240 110 230 140 215 170 190 150 185 120 175 90 160 70 170 50Z'/%3E%3Cpath d='M290 110C320 100 360 110 365 140 360 165 320 170 300 155 285 140 280 120 290 110Z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / calc(var(--g) * 2) 100% repeat-x,
+        radial-gradient(circle at 35% 30%, #3b9bd6, var(--mar) 35%, #0d3d63);
+    box-shadow: 0 0 90px 12px rgba(80, 170, 255, .35), inset -34px -24px 70px rgba(0, 0, 0, .55);
+    animation: girar 60s linear infinite;
+}
+
+@keyframes girar {
+    to { background-position: 0 0, 0 0, calc(var(--g) * -2) 0, 0 0; }
+}
+*/
+/* cuidados  */
+.cuidado ul { list-style: none; margin: 2rem 0; padding: 0; display: grid; gap: .8rem; }
+
+.cuidado li {
+    position: relative;
+    padding: 1rem 1.2rem 1rem 3rem;
+    border-radius: 18px;
+    background: #fff;
+    border: 2px solid rgba(18, 61, 43, .15);
+}
+
+.cuidado li::before { content: "✓"; position: absolute; left: 1.1rem; font-weight: 800; color: var(--mar); }
+
+/*  rolagem  */
+.js .revelar { opacity: 0; transform: translateY(22px); transition: opacity .7s, transform .7s; }
 .js .revelar.visivel { opacity: 1; transform: none; }
+
+/*  deizando responcivo  */
+@media (max-width: 900px) {
+    html { scroll-padding-top: 9rem; }
+    .um { grid-template-columns: 1fr; padding-top: 9rem; }
+    .um::after { order: -1; --g: clamp(200px, 55vw, 300px); }
+    .topo nav a { font-size: .8rem; padding: .3rem .6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .um::after { animation: none; }
+    .js .revelar { opacity: 1; transform: none; transition: none; }
+}
